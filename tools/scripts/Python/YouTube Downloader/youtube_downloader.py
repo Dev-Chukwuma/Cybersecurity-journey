@@ -36,9 +36,12 @@ def get_qualities(info):
     return sorted(qualities, reverse=True)
 
 
+
+
 def show_progress(data):
     if data["status"] == "downloading":
         total = data.get("total_bytes") or data.get("total_bytes_estimate")
+        speed = data.get("speed")
 
         if total:
             downloaded = data.get("downloaded_bytes", 0)
@@ -49,14 +52,20 @@ def show_progress(data):
 
             bar = "#" * filled + "-" * (length - filled)
 
+            speed_text = (
+                f"{speed / (1024 * 1024):.2f} MiB/s"
+                if speed else "Calculating..."
+            )
+
             print(
-                f"\r[{bar}] {percentage:.1f}%",
+                f"\r[{bar}] {percentage:.1f}% | {speed_text}",
                 end="",
                 flush=True
             )
 
     elif data["status"] == "finished":
         print("\nProcessing video...")
+
 
 
 def download_video(url, quality):
